@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Простейший счётчик</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba1 100%);
+            font-family: Arial, sans-serif;
+        }
+
+        .counter-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .result {
+            font-size: 4rem;
+            font-weight: bold;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            width: 200px;
+            height: 80px;
+            line-height: 80px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: radial-gradient(circle at 30% 70%, #ff8a00, #da1b60);
+            color: white;
+            fontweight: bold;
+            transition: all 0.3s ease;
+        }
+
+            button:hover:not(:disabled) {
+                transform: translateY(-2px);
+                boxshadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+
+            button:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+                transform: none;
+                boxshadow: none;
+            }
+
+        .message {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            fontweight: bold;
+            color: #ffeb3b;
+            minheight: 30px;
+            textalign: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="counter-container">
+        <div class="buttons">
+            <button id="decrement">-</button>
+            <button id="increment">+</button>
+        </div>
+
+        <div id="result" class="result">0</div>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script>
+        let count = 0;
+        const resultElement = document.getElementById('result');
+        const messageElement = document.getElementById('message');
+        const incrementButton = document.getElementById('increment');
+        const decrementButton = document.getElementById('decrement');
+
+        function updateDisplay() {
+            resultElement.textContent = count;
+
+            // Изменение фона в зависимости от значения
+            if (count > 0) {
+                resultElement.style.backgroundColor = 'yellow';
+            } else if (count < 0) {
+                resultElement.style.backgroundColor = 'green';
+            } else {
+                resultElement.style.backgroundColor = 'red';
+            }
+
+            // Активация/деактивация кнопок
+            incrementButton.disabled = count >= 10;
+            decrementButton.disabled = count <= -10;
+
+            // Отображение сообщения при достижении экстремальных значений
+            if (count === 10 || count === -10) {
+                messageElement.textContent = 'Вы достигли экстремального значения';
+            } else {
+                messageElement.textContent = '';
+            }
+        }
+
+        // Слушатели событий для кнопок
+        incrementButton.addEventListener('click', function() {
+            if (count < 10) {
+                count++;
+                updateDisplay();
+            }
+        });
+
+        decrementButton.addEventListener('click', function() {
+            if (count > -10) {
+                count--;
+                updateDisplay();
+            }
+        });
+
+        // Инициализация отображения
+        updateDisplay();
+    </script>
+</body>
+</html>
